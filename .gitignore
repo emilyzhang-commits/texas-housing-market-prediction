@@ -1,0 +1,6 @@
+# raw downloads are not redistributed; see README for how to get them
+data/raw/*
+!data/raw/.gitkeep
+__pycache__/
+.ipynb_checkpoints/
+.DS_Store
