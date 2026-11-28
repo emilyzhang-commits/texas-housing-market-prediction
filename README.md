@@ -38,7 +38,7 @@ Nine monthly sources, merged into one row per metro per month:
 | Zillow ZORI (all homes plus multifamily) | typical rent |
 | FRED MORTGAGE30US | 30-year fixed mortgage rate |
 
-From these I built 12 predictors: past 3- and 12-month home value growth, year-over-year changes in inventory, new listings and rent, price cut share, days to pending, sale-to-list ratio, months of supply (inventory divided by newly pending listings), price-to-rent ratio, mortgage rate, calendar month, and a metro size tier.
+From these I built 13 predictors: past 3- and 12-month home value growth, year-over-year changes in inventory, new listings and rent, price cut share, days to pending, sale-to-list ratio, months of supply (inventory divided by newly pending listings), price-to-rent ratio, mortgage rate, calendar month, and a metro size tier.
 
 After dropping incomplete rows, the modeling table has **1,763 rows from 30 metros, March 2019 to June 2026**.
 
