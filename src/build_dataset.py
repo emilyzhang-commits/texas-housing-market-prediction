@@ -92,18 +92,33 @@ model = df.dropna(subset=PREDICTORS + ['growth_class'])[KEEP]
 model.to_csv(os.path.join(OUT, 'texas_model_dataset.csv'), index=False)
 
 # 6. ARFF for WEKA: no identifiers, no continuous target (it would leak the class)
-with open(os.path.join(OUT, 'texas_model_dataset.arff'), 'w') as f:
-    f.write('@RELATION texas_home_value_direction\n\n')
-    for c in PREDICTORS:
-        if c == 'month':
-            f.write('@ATTRIBUTE month {1,2,3,4,5,6,7,8,9,10,11,12}\n')
-        elif c == 'metro_size':
-            f.write('@ATTRIBUTE metro_size {Large,Mid,Small}\n')
-        else:
-            f.write(f'@ATTRIBUTE {c} NUMERIC\n')
-    f.write('@ATTRIBUTE growth_class {Down,Flat,Up}\n\n@DATA\n')
-    for _, r in model.iterrows():
-        vals = [str(int(r[c])) if c == 'month' else (r[c] if c == 'metro_size' else f'{r[c]:.4f}') for c in PREDICTORS]
-        f.write(','.join(vals + [r['growth_class']]) + '\n')
+def write_arff(rows, path, relation):
+    with open(path, 'w') as f:
+        f.write(f'@RELATION {relation}\n\n')
+        for c in PREDICTORS:
+            if c == 'month':
+                f.write('@ATTRIBUTE month {1,2,3,4,5,6,7,8,9,10,11,12}\n')
+            elif c == 'metro_size':
+                f.write('@ATTRIBUTE metro_size {Large,Mid,Small}\n')
+            else:
+                f.write(f'@ATTRIBUTE {c} NUMERIC\n')
+        f.write('@ATTRIBUTE growth_class {Down,Flat,Up}\n\n@DATA\n')
+        for _, r in rows.iterrows():
+            vals = [str(int(r[c])) if c == 'month' else (r[c] if c == 'metro_size' else f'{r[c]:.4f}') for c in PREDICTORS]
+            f.write(','.join(vals + [r['growth_class']]) + '\n')
+
+write_arff(model, os.path.join(OUT, 'texas_model_dataset.arff'), 'texas_home_value_direction')
+
+# 7. Time-based split for modeling (WEKA cannot see dates, so split here)
+#    train: 2019-03 to 2023-12. test pool: 2024-01 to 2026-06, later split
+#    50/50 into test and holdout in WEKA (Randomize + RemovePercentage).
+SPLIT = '2024-01'
+train, pool = model[model['date'] < SPLIT], model[model['date'] >= SPLIT]
+write_arff(train, os.path.join(OUT, 'train_2019_2023.arff'), 'texas_train_2019_2023')
+write_arff(pool, os.path.join(OUT, 'test_pool_2024_2026.arff'), 'texas_test_pool_2024_2026')
+
 print('all rows:', len(df), '| model rows:', len(model), '| metros:', model['metro'].nunique(),
       '|', model['date'].min(), 'to', model['date'].max())
+for name, part in [('train', train), ('test pool', pool)]:
+    print(f'{name}: {len(part)} rows ({len(part) / len(model):.1%}),', part['date'].min(), 'to', part['date'].max(),
+          '|', part['growth_class'].value_counts().reindex(['Down', 'Flat', 'Up']).to_dict())
