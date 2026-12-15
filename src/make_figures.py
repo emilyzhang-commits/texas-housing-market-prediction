@@ -1,108 +1,100 @@
 """
-Charts for the README: one distribution per kept variable, home values in the
-four large metros, and the class mix by year.
+Figures for the README, built from the raw FRED files and the saved WEKA results.
+  fig1_rates.png        mortgage rate, 10-yr Treasury and their spread, with the data periods
+  fig2_test_compare.png Down F1 and Kappa for the seven models on the test set
+  fig3_holdout_cm.png   confusion matrix of the final model on the holdout set
+Numbers come straight from the saved WEKA outputs (no hand copying).
 
-Usage: python src/make_figures.py [processed_folder] [figures_folder]
-(defaults: data/processed and figures)
+Usage: python src/make_figures.py [raw_folder] [weka_results_folder] [figures_folder]
 """
-import sys, os
+import sys, os, re
 import pandas as pd
 import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 
-DATA = sys.argv[1] if len(sys.argv) > 1 else 'data/processed'
-FIG = sys.argv[2] if len(sys.argv) > 2 else 'figures'
+RAW = sys.argv[1] if len(sys.argv) > 1 else 'data/raw'
+RES = sys.argv[2] if len(sys.argv) > 2 else 'results/weka'
+FIG = sys.argv[3] if len(sys.argv) > 3 else 'figures'
 os.makedirs(FIG, exist_ok=True)
+INK, INK2, GRID = '#191919', '#666666', '#e3e3e3'
+BLUE, ORANGE, GREY = '#257de0', '#f47230', '#b5b5b5'
 plt.rcParams.update({'font.family': 'DejaVu Sans', 'font.size': 9, 'axes.spines.top': False,
-                     'axes.spines.right': False, 'axes.edgecolor': '#9a9a9a',
-                     'axes.labelcolor': '#333', 'xtick.color': '#555', 'ytick.color': '#555'})
-GREY, BLUE = '#8c8c8c', '#2f6db5'
-CLS = {'Down': '#c0504d', 'Flat': '#b5b5b5', 'Up': '#7fae87'}
+                     'axes.spines.right': False, 'axes.edgecolor': '#9a9a9a', 'text.color': INK,
+                     'axes.labelcolor': INK2, 'xtick.color': INK2, 'ytick.color': INK2})
 
-m = pd.read_csv(os.path.join(DATA, 'texas_model_dataset.csv'))
-a = pd.read_csv(os.path.join(DATA, 'texas_metro_month_all_rows.csv'))
+# ---- Figure 1: rates and spread
+def fred(f, n):
+    s = pd.read_csv(os.path.join(RAW, f)); s.columns = ['date', n]
+    s['date'] = pd.to_datetime(s['date']); s[n] = pd.to_numeric(s[n], errors='coerce'); return s
+r = fred('MORTGAGE30US.csv', 'mortgage').merge(fred('GS10.csv', 'treasury'), on='date')
+r = r[(r['date'] >= '2019-03-01') & (r['date'] <= '2026-06-01')]
+r['spread'] = r['mortgage'] - r['treasury']
+fig, (a1, a2) = plt.subplots(2, 1, figsize=(6.5, 4.2), sharex=True, gridspec_kw={'height_ratios': [2, 1.2]})
+periods = [('2019-03-01', '2022-09-30', 'Tuning train'), ('2023-01-01', '2023-12-31', 'Validation'),
+           ('2024-01-01', '2026-06-30', 'Test + holdout')]
+for ax in (a1, a2):
+    for i, (s, e, _) in enumerate(periods):
+        ax.axvspan(pd.Timestamp(s), pd.Timestamp(e), color='#f2f2f2' if i != 1 else '#e6eef9', lw=0, zorder=0)
+    ax.grid(axis='y', color=GRID, lw=0.6); ax.set_axisbelow(True)
+a1.plot(r['date'], r['mortgage'], color=BLUE, lw=2, label='30-year mortgage rate')
+a1.plot(r['date'], r['treasury'], color=ORANGE, lw=2, label='10-year Treasury yield (GS10)')
+a1.set_ylabel('Percent'); a1.legend(frameon=False, loc='lower right', fontsize=8)
+for s, e, lab in periods:
+    mid = pd.Timestamp(s) + (pd.Timestamp(e) - pd.Timestamp(s)) / 2
+    a1.text(mid, 7.9, lab, ha='center', va='bottom', fontsize=7.5, color=INK2)
+a1.set_ylim(0, 8.6)
+a2.plot(r['date'], r['spread'], color=INK, lw=2)
+a2.set_ylabel('Spread (pp)'); a2.set_ylim(1, 3.2)
+a1.set_title('Mortgage rate, 10-year Treasury yield and the spread between them, 2019-2026',
+             loc='left', fontsize=10, color=INK)
+fig.text(0.01, 0.005, 'Source: FRED (MORTGAGE30US, GS10), monthly averages. Spread = mortgage rate minus Treasury yield.',
+         fontsize=7, color=INK2)
+fig.tight_layout(rect=(0, 0.03, 1, 1)); fig.savefig(os.path.join(FIG, 'fig1_rates.png'), dpi=300); plt.close(fig)
 
-NUM = [('zhvi_growth_past_3m', 'ZHVI growth, past 3 months (%)'),
-       ('zhvi_growth_past_12m', 'ZHVI growth, past 12 months (%)'),
-       ('inventory_yoy', 'Inventory, year-over-year change (%)'),
-       ('new_listings_yoy', 'New listings, year-over-year change (%)'),
-       ('price_cut_share', 'Listings with a price cut (%)'),
-       ('days_pending', 'Median days to pending (days)'),
-       ('sale_to_list', 'Median sale-to-list ratio'),
-       ('months_of_supply', 'Months of supply (inventory / new pending)'),
-       ('rent_growth_yoy', 'Rent (ZORI) growth, year-over-year (%)'),
-       ('price_to_rent', 'Price-to-rent ratio (ZHVI / annual rent)'),
-       ('mortgage_rate', '30-year mortgage rate (%)')]
-CAT = [('month', 'Month of year (1-12)', list(range(1, 13)), None),
-       ('metro_size', 'Metro size tier', ['Large', 'Mid', 'Small'], None),
-       ('growth_class', 'CLASS: growth_class (next 3 months)', ['Down', 'Flat', 'Up'], CLS)]
+# ---- Figure 2: test-set comparison
+t = pd.read_csv(os.path.join(RES, 'test_summary.csv'))
+names = {'f01_zeror': 'ZeroR (baseline)', 'f02_oner_b30': 'OneR, -B 30 (baseline)',
+         'f03_j48_m2_nonew': 'J48 -M 2, no new rate vars', 'f04_j48_m20_nonew': 'J48 -M 20, no new rate vars',
+         'f05_j48_m2_new': 'J48 -M 2, with new rate vars', 'f06_logistic_nomonth': 'Logistic, month removed',
+         'f07_rf_default': 'Random Forest (final)'}
+t['label'] = t['run'].map(names)
+t['f1'] = pd.to_numeric(t['down_f1'], errors='coerce').fillna(0)
+t = t.iloc[::-1]
+oner_k = float(t.loc[t['run'] == 'f02_oner_b30', 'kappa'].iloc[0])
+col = [BLUE if x == 'f07_rf_default' else GREY for x in t['run']]
+fig, (b1, b2) = plt.subplots(1, 2, figsize=(6.5, 3.0), sharey=True)
+for ax, vals, title in [(b1, t['f1'], 'Down F1'), (b2, t['kappa'], 'Kappa')]:
+    ax.barh(t['label'], vals, color=col, height=0.6, edgecolor='white', linewidth=1)
+    for y, v, run in zip(range(len(t)), vals, t['run']):
+        txt = 'n/a' if (title == 'Down F1' and run == 'f01_zeror') else f'{v:.3f}'
+        x = max(v, oner_k) if title == 'Kappa' else v
+        ax.text(x + (0.004 if title == 'Kappa' else 0.006), y, txt, va='center', fontsize=7.5, color=INK)
+    ax.set_title(title, loc='left', fontsize=9, color=INK); ax.grid(axis='x', color=GRID, lw=0.6)
+    ax.set_axisbelow(True); ax.tick_params(axis='y', length=0)
+b1.set_xlim(0, 0.58); b2.set_xlim(0, 0.21)
+b2.axvline(oner_k, color=ORANGE, lw=1.5, ls='--')
+b2.text(oner_k, len(t) - 0.35, f'OneR threshold {oner_k:.3f}', color=INK2, fontsize=7, ha='center')
+fig.suptitle('Model comparison on the test set (n = 466)', x=0.01, ha='left', fontsize=10, color=INK)
+fig.tight_layout(rect=(0, 0, 1, 0.97)); fig.savefig(os.path.join(FIG, 'fig2_test_compare.png'), dpi=300); plt.close(fig)
 
-def hist(ax, c, t):
-    v = m[c]
-    ax.hist(v, bins=30, color=GREY, edgecolor='white', linewidth=0.6)
-    ax.axvline(v.median(), color=BLUE, lw=1.5)
-    ax.set_title(t, fontsize=9.5, loc='left', color='#222')
-    ax.text(0.98, 0.92, f'median {v.median():.2f}', transform=ax.transAxes, ha='right', color=BLUE, fontsize=8)
-    ax.set_ylabel('rows', fontsize=8)
-
-def bar(ax, c, t, order, colors=None):
-    vc = m[c].value_counts().reindex(order)
-    col = [colors[k] for k in order] if colors else GREY
-    bars = ax.bar([str(o) for o in order], vc.values, color=col, width=0.7)
-    for r, val in zip(bars, vc.values):
-        ax.text(r.get_x() + r.get_width() / 2, val, f'{val}', ha='center', va='bottom', fontsize=7.5, color='#333')
-    ax.set_title(t, fontsize=9.5, loc='left', color='#222')
-    ax.set_ylabel('rows', fontsize=8)
-
-# 1. every kept variable on one page
-fig, axs = plt.subplots(5, 3, figsize=(12, 15))
-axs = axs.ravel()
-for i, (c, t) in enumerate(NUM):
-    hist(axs[i], c, t)
-for j, (c, t, o, cl) in enumerate(CAT):
-    bar(axs[11 + j], c, t, o, cl)
-axs[14].axis('off')
-fig.suptitle(f'Distribution of each kept variable (n = {len(m):,} metro-months, {m.metro.nunique()} Texas metros)',
-             x=0.01, ha='left', fontsize=12, y=0.995)
-fig.tight_layout(rect=(0, 0, 1, 0.985))
-fig.savefig(os.path.join(FIG, 'all_variables.png'), dpi=150)
-
-# 2. home values in the four large metros
-f, ax = plt.subplots(figsize=(9, 3.6))
-for name, col, lw in [('Houston, TX', '#bdbdbd', 1.2), ('San Antonio, TX', '#9e9e9e', 1.2),
-                      ('Austin, TX', '#6e6e6e', 1.2), ('Dallas, TX', BLUE, 2.2)]:
-    s = a[a.metro == name]
-    x = pd.PeriodIndex(s.date, freq='M').to_timestamp()
-    ax.plot(x, s.zhvi / 1000, color=col, lw=lw)
-    ax.text(x[-1], s.zhvi.iloc[-1] / 1000, '  ' + name.replace(', TX', ''),
-            color='#888' if col == '#bdbdbd' else col, va='center', fontsize=8.5)
-ax.set_ylabel('typical home value ($ thousands)')
-ax.set_title('Typical home value (ZHVI) in the four large Texas metros, 2018-2026', loc='left', fontsize=10.5)
-ax.set_xlim(right=pd.Timestamp('2027-09-01'))
-f.tight_layout()
-f.savefig(os.path.join(FIG, 'zhvi_large_metros.png'), dpi=150)
-
-# 3. class mix by year
-m['year'] = m.date.str[:4]
-share = pd.crosstab(m.year, m.growth_class, normalize='index')[['Down', 'Flat', 'Up']]
-n = m.groupby('year').size()
-f, ax = plt.subplots(figsize=(9, 4))
-bottom = pd.Series(0.0, index=share.index)
-for c in ['Down', 'Flat', 'Up']:
-    ax.bar(share.index, share[c], bottom=bottom, color=CLS[c], width=0.62, label=c, edgecolor='white', linewidth=1)
-    bottom += share[c]
-for yr in share.index:
-    d = share.loc[yr, 'Down']
-    ax.text(yr, d + 0.02, f'{d:.0%}', ha='center', fontsize=9, fontweight='bold', color='#222')
-    ax.text(yr, -0.09, f'n = {n[yr]}', ha='center', fontsize=8, color='#666')
-ax.set_ylim(-0.12, 1)
-ax.set_yticks([0, 0.5, 1]); ax.set_yticklabels(['0%', '50%', '100%'])
-ax.set_title(f'Share of Down months rose from almost none before 2022 to {share.Down.iloc[-1]:.0%} in {share.index[-1]}',
-             loc='left', fontsize=11, pad=14)
-ax.legend(ncol=3, frameon=False, loc='lower right', bbox_to_anchor=(1, 1.0), fontsize=8.5)
-ax.text(0, -0.2, f'{m.date.min()[:4]} starts in {m.date.min()}; {share.index[-1]} runs to {m.date.max()}. Bold = Down share.',
-        transform=ax.transAxes, fontsize=8, color='#666')
-f.tight_layout()
-f.savefig(os.path.join(FIG, 'class_mix_by_year.png'), dpi=150)
-print('figures written to', FIG)
+# ---- Figure 3: holdout confusion matrix
+txt = open(os.path.join(RES, 'output', 'h01_rf_holdout.txt')).read()
+block = txt.split('=== Confusion Matrix ===')[1]
+m = [list(map(int, re.findall(r'\d+', line.split('|')[0]))) for line in block.strip().splitlines()[1:4]]
+cls = ['Down', 'Flat', 'Up']
+fig, ax = plt.subplots(figsize=(4.2, 3.2))
+rowpct = [[v / sum(row) for v in row] for row in m]
+ax.imshow(rowpct, cmap='Blues', vmin=0, vmax=1)
+for i in range(3):
+    for j in range(3):
+        ax.text(j, i, f'{m[i][j]}\n({rowpct[i][j]:.0%})', ha='center', va='center', fontsize=8.5,
+                color='white' if rowpct[i][j] > 0.55 else INK)
+ax.set_xticks(range(3), cls); ax.set_yticks(range(3), cls)
+ax.set_xlabel('Predicted'); ax.set_ylabel('Actual')
+for s in ax.spines.values(): s.set_visible(False)
+ax.tick_params(length=0)
+fig.text(0.01, 0.96, 'Random Forest on the holdout set (n = 467)', fontsize=9.5, color=INK, va='top')
+fig.text(0.01, 0.01, 'Row percentages: share of each actual class.', fontsize=7, color=INK2)
+fig.tight_layout(rect=(0, 0.03, 1, 0.92)); fig.savefig(os.path.join(FIG, 'fig3_holdout_cm.png'), dpi=300); plt.close(fig)
+print('saved to', FIG)

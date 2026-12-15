@@ -1,0 +1,8 @@
+run,down_recall,down_f1,down_precision,kappa,accuracy_pct,down_roc,scheme
+f01_zeror,0.000,?,?,0.000,29.4,0.500,"weka.classifiers.rules.ZeroR"
+f02_oner_b30,0.489,0.466,0.445,0.146,39.5,0.623,"weka.classifiers.rules.OneR -B 30"
+f03_j48_m2_nonew,0.496,0.422,0.367,0.104,39.9,0.634,"weka.classifiers.meta.FilteredClassifier -F 'weka.filters.unsupervised.attribute.Remove -R 10,11' -S 1 -W weka.classifiers.trees.J48 -- -C 0.25 -M 2"
+f04_j48_m20_nonew,0.504,0.477,0.453,0.113,41.6,0.664,"weka.classifiers.meta.FilteredClassifier -F 'weka.filters.unsupervised.attribute.Remove -R 10,11' -S 1 -W weka.classifiers.trees.J48 -- -C 0.25 -M 20"
+f05_j48_m2_new,0.564,0.456,0.383,0.089,37.3,0.636,"weka.classifiers.trees.J48 -C 0.25 -M 2"
+f06_logistic_nomonth,0.391,0.437,0.495,0.129,39.3,0.653,"weka.classifiers.meta.FilteredClassifier -F 'weka.filters.unsupervised.attribute.Remove -R 12' -S 1 -W weka.classifiers.functions.Logistic -- -R 1.0E-8 -M -1 -num-decimal-places 4"
+f07_rf_default,0.421,0.439,0.459,0.162,42.3,0.641,"weka.classifiers.trees.RandomForest -P 100 -I 100 -num-slots 1 -K 0 -M 1.0 -V 0.001 -S 1"

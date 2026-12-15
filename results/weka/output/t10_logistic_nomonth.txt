@@ -1,0 +1,121 @@
+=== Run information ===
+
+Scheme:       weka.classifiers.meta.FilteredClassifier -F "weka.filters.unsupervised.attribute.Remove -R 12" -S 1 -W weka.classifiers.functions.Logistic -- -R 1.0E-8 -M -1 -num-decimal-places 4
+Relation:     texas_train_tune
+Instances:    784
+Attributes:   14
+              zhvi_growth_past_3m
+              zhvi_growth_past_12m
+              inventory_yoy
+              new_listings_yoy
+              price_cut_share
+              months_of_supply
+              rent_growth_yoy
+              price_to_rent
+              mortgage_rate
+              mortgage_spread
+              mortgage_rate_chg_12m
+              month
+              metro_size
+              growth_class
+Test mode:    user supplied test set:  size unknown (reading incrementally)
+
+=== Classifier model (full training set) ===
+
+FilteredClassifier using weka.classifiers.functions.Logistic -R 1.0E-8 -M -1 -num-decimal-places 4 on data filtered through weka.filters.unsupervised.attribute.Remove -R 12
+
+Filtered Header
+@relation texas_train_tune-weka.filters.unsupervised.attribute.Remove-R12
+
+@attribute zhvi_growth_past_3m numeric
+@attribute zhvi_growth_past_12m numeric
+@attribute inventory_yoy numeric
+@attribute new_listings_yoy numeric
+@attribute price_cut_share numeric
+@attribute months_of_supply numeric
+@attribute rent_growth_yoy numeric
+@attribute price_to_rent numeric
+@attribute mortgage_rate numeric
+@attribute mortgage_spread numeric
+@attribute mortgage_rate_chg_12m numeric
+@attribute metro_size {Large,Mid,Small}
+@attribute growth_class {Down,Flat,Up}
+
+@data
+
+
+Classifier Model
+Logistic Regression with ridge parameter of 1.0E-8
+Coefficients...
+                           Class
+Variable                    Down     Flat
+=========================================
+zhvi_growth_past_3m      -0.6909  -0.3391
+zhvi_growth_past_12m      0.0119  -0.0567
+inventory_yoy             0.0523    0.064
+new_listings_yoy         -0.0525  -0.0665
+price_cut_share           0.1201   0.0538
+months_of_supply           0.031    0.021
+rent_growth_yoy          -0.0833  -0.1319
+price_to_rent             0.3844   0.2712
+mortgage_rate             0.7119    0.497
+mortgage_spread          -1.2906   0.9133
+mortgage_rate_chg_12m     1.2278   0.7419
+metro_size=Large           0.079  -0.3307
+metro_size=Mid           -0.1104  -0.0255
+metro_size=Small          0.0784   0.3586
+Intercept               -11.5011   -9.648
+
+
+Odds Ratios...
+                           Class
+Variable                    Down     Flat
+=========================================
+zhvi_growth_past_3m       0.5011   0.7124
+zhvi_growth_past_12m      1.0119   0.9449
+inventory_yoy             1.0537   1.0661
+new_listings_yoy          0.9489   0.9357
+price_cut_share           1.1277   1.0553
+months_of_supply          1.0315   1.0212
+rent_growth_yoy             0.92   0.8765
+price_to_rent             1.4687   1.3115
+mortgage_rate             2.0378   1.6438
+mortgage_spread           0.2751   2.4925
+mortgage_rate_chg_12m     3.4138   2.0999
+metro_size=Large          1.0822   0.7184
+metro_size=Mid            0.8955   0.9749
+metro_size=Small          1.0816   1.4313
+
+
+Time taken to build model: 0.04 seconds
+
+=== Evaluation on test set ===
+
+Time taken to test model on supplied test set: 0 seconds
+
+=== Summary ===
+
+Correctly Classified Instances         101               34.7079 %
+Incorrectly Classified Instances       190               65.2921 %
+Kappa statistic                          0.0214
+Mean absolute error                      0.4305
+Root mean squared error                  0.6027
+Relative absolute error                106.7418 %
+Root relative squared error            106.8893 %
+Total Number of Instances              291     
+
+=== Detailed Accuracy By Class ===
+
+                 TP Rate  FP Rate  Precision  Recall   F-Measure  MCC      ROC Area  PRC Area  Class
+                 0.040    0.005    0.750      0.040    0.076      0.133    0.664     0.401     Down
+                 0.990    0.974    0.337      0.990    0.503      0.051    0.519     0.342     Flat
+                 0.017    0.000    1.000      0.017    0.033      0.100    0.671     0.600     Up
+Weighted Avg.    0.347    0.326    0.715      0.347    0.201      0.092    0.619     0.463     
+
+=== Confusion Matrix ===
+
+   a   b   c   <-- classified as
+   3  72   0 |   a = Down
+   1  96   0 |   b = Flat
+   0 117   2 |   c = Up
+

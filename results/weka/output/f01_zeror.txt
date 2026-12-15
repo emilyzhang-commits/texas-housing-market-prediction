@@ -1,0 +1,58 @@
+=== Run information ===
+
+Scheme:       weka.classifiers.rules.ZeroR 
+Relation:     texas_train_full
+Instances:    1061
+Attributes:   14
+              zhvi_growth_past_3m
+              zhvi_growth_past_12m
+              inventory_yoy
+              new_listings_yoy
+              price_cut_share
+              months_of_supply
+              rent_growth_yoy
+              price_to_rent
+              mortgage_rate
+              mortgage_spread
+              mortgage_rate_chg_12m
+              month
+              metro_size
+              growth_class
+Test mode:    user supplied test set:  size unknown (reading incrementally)
+
+=== Classifier model (full training set) ===
+
+ZeroR predicts class value: Up
+
+Time taken to build model: 0 seconds
+
+=== Evaluation on test set ===
+
+Time taken to test model on supplied test set: 0.01 seconds
+
+=== Summary ===
+
+Correctly Classified Instances         137               29.3991 %
+Incorrectly Classified Instances       329               70.6009 %
+Kappa statistic                          0     
+Mean absolute error                      0.4582
+Root mean squared error                  0.5637
+Relative absolute error                100      %
+Root relative squared error            100      %
+Total Number of Instances              466     
+
+=== Detailed Accuracy By Class ===
+
+                 TP Rate  FP Rate  Precision  Recall   F-Measure  MCC      ROC Area  PRC Area  Class
+                 0.000    0.000    ?          0.000    ?          ?        0.500     0.285     Down
+                 0.000    0.000    ?          0.000    ?          ?        0.500     0.421     Flat
+                 1.000    1.000    0.294      1.000    0.454      ?        0.500     0.294     Up
+Weighted Avg.    0.294    0.294    ?          0.294    ?          ?        0.500     0.345     
+
+=== Confusion Matrix ===
+
+   a   b   c   <-- classified as
+   0   0 133 |   a = Down
+   0   0 196 |   b = Flat
+   0   0 137 |   c = Up
+

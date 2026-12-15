@@ -1,0 +1,66 @@
+=== Run information ===
+
+Scheme:       weka.classifiers.rules.OneR -B 6
+Relation:     texas_train_tune
+Instances:    784
+Attributes:   14
+              zhvi_growth_past_3m
+              zhvi_growth_past_12m
+              inventory_yoy
+              new_listings_yoy
+              price_cut_share
+              months_of_supply
+              rent_growth_yoy
+              price_to_rent
+              mortgage_rate
+              mortgage_spread
+              mortgage_rate_chg_12m
+              month
+              metro_size
+              growth_class
+Test mode:    user supplied test set:  size unknown (reading incrementally)
+
+=== Classifier model (full training set) ===
+
+mortgage_rate:
+	< 5.1	-> Up
+	< 5.225	-> Flat
+	< 5.32	-> Up
+	< 5.465	-> Flat
+	< 5.8149999999999995	-> Up
+	>= 5.8149999999999995	-> Flat
+(683/784 instances correct)
+
+
+Time taken to build model: 0.02 seconds
+
+=== Evaluation on test set ===
+
+Time taken to test model on supplied test set: 0.01 seconds
+
+=== Summary ===
+
+Correctly Classified Instances          97               33.3333 %
+Incorrectly Classified Instances       194               66.6667 %
+Kappa statistic                          0     
+Mean absolute error                      0.4444
+Root mean squared error                  0.6667
+Relative absolute error                110.1939 %
+Root relative squared error            118.225  %
+Total Number of Instances              291     
+
+=== Detailed Accuracy By Class ===
+
+                 TP Rate  FP Rate  Precision  Recall   F-Measure  MCC      ROC Area  PRC Area  Class
+                 0.000    0.000    ?          0.000    ?          ?        0.500     0.258     Down
+                 1.000    1.000    0.333      1.000    0.500      ?        0.500     0.333     Flat
+                 0.000    0.000    ?          0.000    ?          ?        0.500     0.409     Up
+Weighted Avg.    0.333    0.333    ?          0.333    ?          ?        0.500     0.345     
+
+=== Confusion Matrix ===
+
+   a   b   c   <-- classified as
+   0  75   0 |   a = Down
+   0  97   0 |   b = Flat
+   0 119   0 |   c = Up
+

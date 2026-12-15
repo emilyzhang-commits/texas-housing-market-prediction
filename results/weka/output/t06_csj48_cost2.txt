@@ -1,0 +1,108 @@
+=== Run information ===
+
+Scheme:       weka.classifiers.meta.CostSensitiveClassifier -cost-matrix "[0.0 2.0 2.0; 1.0 0.0 1.0; 1.0 1.0 0.0]" -S 1 -W weka.classifiers.trees.J48 -- -C 0.25 -M 2
+Relation:     texas_train_tune
+Instances:    784
+Attributes:   14
+              zhvi_growth_past_3m
+              zhvi_growth_past_12m
+              inventory_yoy
+              new_listings_yoy
+              price_cut_share
+              months_of_supply
+              rent_growth_yoy
+              price_to_rent
+              mortgage_rate
+              mortgage_spread
+              mortgage_rate_chg_12m
+              month
+              metro_size
+              growth_class
+Test mode:    user supplied test set:  size unknown (reading incrementally)
+
+=== Classifier model (full training set) ===
+
+CostSensitiveClassifier using reweighted training instances
+
+weka.classifiers.trees.J48 -C 0.25 -M 2
+
+Classifier Model
+J48 pruned tree
+------------------
+
+mortgage_rate_chg_12m <= 2.27
+|   zhvi_growth_past_3m <= -0.2626
+|   |   mortgage_spread <= 1.73
+|   |   |   inventory_yoy <= -5.3358: Up (10.59/1.93)
+|   |   |   inventory_yoy > -5.3358
+|   |   |   |   zhvi_growth_past_12m <= -3.711: Up (2.89)
+|   |   |   |   zhvi_growth_past_12m > -3.711
+|   |   |   |   |   mortgage_rate_chg_12m <= -0.52: Flat (3.85)
+|   |   |   |   |   mortgage_rate_chg_12m > -0.52
+|   |   |   |   |   |   zhvi_growth_past_12m <= -2.5704: Flat (2.89)
+|   |   |   |   |   |   zhvi_growth_past_12m > -2.5704: Down (13.48)
+|   |   mortgage_spread > 1.73: Flat (8.67)
+|   zhvi_growth_past_3m > -0.2626: Up (641.45/36.6)
+mortgage_rate_chg_12m > 2.27
+|   price_cut_share <= 22.0516
+|   |   zhvi_growth_past_12m <= 12.5263: Flat (6.74)
+|   |   zhvi_growth_past_12m > 12.5263
+|   |   |   zhvi_growth_past_3m <= 6.5035: Up (30.82/3.85)
+|   |   |   zhvi_growth_past_3m > 6.5035: Down (2.89/0.96)
+|   price_cut_share > 22.0516
+|   |   price_cut_share <= 26.938
+|   |   |   new_listings_yoy <= -1.81
+|   |   |   |   price_to_rent <= 14.8536: Flat (6.74)
+|   |   |   |   price_to_rent > 14.8536: Up (3.85/0.96)
+|   |   |   new_listings_yoy > -1.81
+|   |   |   |   inventory_yoy <= 10.1782: Down (5.78)
+|   |   |   |   inventory_yoy > 10.1782: Flat (8.67/1.93)
+|   |   price_cut_share > 26.938
+|   |   |   inventory_yoy <= 1.3353
+|   |   |   |   rent_growth_yoy <= 9.707: Flat (2.89)
+|   |   |   |   rent_growth_yoy > 9.707: Down (12.52/2.89)
+|   |   |   inventory_yoy > 1.3353: Down (19.26)
+
+Number of Leaves  : 	17
+
+Size of the tree : 	33
+
+
+Cost Matrix
+ 0 2 2
+ 1 0 1
+ 1 1 0
+
+
+Time taken to build model: 0.03 seconds
+
+=== Evaluation on test set ===
+
+Time taken to test model on supplied test set: 0 seconds
+
+=== Summary ===
+
+Correctly Classified Instances          93               31.9588 %
+Incorrectly Classified Instances       198               68.0412 %
+Kappa statistic                         -0.0921
+Mean absolute error                      0.4517
+Root mean squared error                  0.6506
+Relative absolute error                112.0015 %
+Root relative squared error            115.3821 %
+Total Number of Instances              291     
+
+=== Detailed Accuracy By Class ===
+
+                 TP Rate  FP Rate  Precision  Recall   F-Measure  MCC      ROC Area  PRC Area  Class
+                 0.040    0.009    0.600      0.040    0.075      0.103    0.407     0.252     Down
+                 0.237    0.464    0.204      0.237    0.219      -0.219   0.394     0.296     Flat
+                 0.563    0.616    0.387      0.563    0.459      -0.053   0.483     0.405     Up
+Weighted Avg.    0.320    0.409    0.381      0.320    0.280      -0.068   0.434     0.329     
+
+=== Confusion Matrix ===
+
+  a  b  c   <-- classified as
+  3 39 33 |  a = Down
+  1 23 73 |  b = Flat
+  1 51 67 |  c = Up
+

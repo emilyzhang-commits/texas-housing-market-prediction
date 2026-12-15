@@ -1,0 +1,183 @@
+=== Run information ===
+
+Scheme:       weka.classifiers.meta.FilteredClassifier -F "weka.filters.unsupervised.attribute.Remove -R 10,11" -S 1 -W weka.classifiers.trees.J48 -- -C 0.25 -M 2
+Relation:     texas_train_full
+Instances:    1061
+Attributes:   14
+              zhvi_growth_past_3m
+              zhvi_growth_past_12m
+              inventory_yoy
+              new_listings_yoy
+              price_cut_share
+              months_of_supply
+              rent_growth_yoy
+              price_to_rent
+              mortgage_rate
+              mortgage_spread
+              mortgage_rate_chg_12m
+              month
+              metro_size
+              growth_class
+Test mode:    user supplied test set:  size unknown (reading incrementally)
+
+=== Classifier model (full training set) ===
+
+FilteredClassifier using weka.classifiers.trees.J48 -C 0.25 -M 2 on data filtered through weka.filters.unsupervised.attribute.Remove -R 10,11
+
+Filtered Header
+@relation 'texas_train_full-weka.filters.unsupervised.attribute.Remove-R10,11'
+
+@attribute zhvi_growth_past_3m numeric
+@attribute zhvi_growth_past_12m numeric
+@attribute inventory_yoy numeric
+@attribute new_listings_yoy numeric
+@attribute price_cut_share numeric
+@attribute months_of_supply numeric
+@attribute rent_growth_yoy numeric
+@attribute price_to_rent numeric
+@attribute mortgage_rate numeric
+@attribute month {1,2,3,4,5,6,7,8,9,10,11,12}
+@attribute metro_size {Large,Mid,Small}
+@attribute growth_class {Down,Flat,Up}
+
+@data
+
+
+Classifier Model
+J48 pruned tree
+------------------
+
+zhvi_growth_past_3m <= 0.0827
+|   mortgage_rate <= 6.54
+|   |   price_to_rent <= 22.0104
+|   |   |   zhvi_growth_past_12m <= 8.2753
+|   |   |   |   price_to_rent <= 16.2269
+|   |   |   |   |   month = 1
+|   |   |   |   |   |   zhvi_growth_past_3m <= -0.7405: Down (4.0)
+|   |   |   |   |   |   zhvi_growth_past_3m > -0.7405: Flat (2.0/1.0)
+|   |   |   |   |   month = 2
+|   |   |   |   |   |   rent_growth_yoy <= 2.7337: Down (2.0/1.0)
+|   |   |   |   |   |   rent_growth_yoy > 2.7337: Up (5.0/1.0)
+|   |   |   |   |   month = 3
+|   |   |   |   |   |   zhvi_growth_past_3m <= -2.9938: Down (2.0)
+|   |   |   |   |   |   zhvi_growth_past_3m > -2.9938: Up (11.0/1.0)
+|   |   |   |   |   month = 4
+|   |   |   |   |   |   zhvi_growth_past_3m <= -1.3028: Flat (3.0/1.0)
+|   |   |   |   |   |   zhvi_growth_past_3m > -1.3028: Up (9.0/1.0)
+|   |   |   |   |   month = 5: Up (5.0/2.0)
+|   |   |   |   |   month = 6
+|   |   |   |   |   |   zhvi_growth_past_12m <= -2.0955: Up (2.0)
+|   |   |   |   |   |   zhvi_growth_past_12m > -2.0955: Down (2.0)
+|   |   |   |   |   month = 7: Down (3.0/1.0)
+|   |   |   |   |   month = 8: Down (2.0)
+|   |   |   |   |   month = 9: Flat (2.0)
+|   |   |   |   |   month = 10: Up (2.0)
+|   |   |   |   |   month = 11: Up (1.0)
+|   |   |   |   |   month = 12
+|   |   |   |   |   |   zhvi_growth_past_3m <= -0.3792: Down (3.0)
+|   |   |   |   |   |   zhvi_growth_past_3m > -0.3792: Flat (3.0/1.0)
+|   |   |   |   price_to_rent > 16.2269: Flat (44.0/17.0)
+|   |   |   zhvi_growth_past_12m > 8.2753
+|   |   |   |   metro_size = Large: Down (6.0)
+|   |   |   |   metro_size = Mid
+|   |   |   |   |   price_to_rent <= 15.7901: Flat (4.0)
+|   |   |   |   |   price_to_rent > 15.7901: Down (4.0)
+|   |   |   |   metro_size = Small: Flat (3.0/1.0)
+|   |   price_to_rent > 22.0104: Down (8.0)
+|   mortgage_rate > 6.54: Down (47.0/9.0)
+zhvi_growth_past_3m > 0.0827
+|   mortgage_rate <= 4.98: Up (629.0/30.0)
+|   mortgage_rate > 4.98
+|   |   price_cut_share <= 20.2406
+|   |   |   zhvi_growth_past_12m <= 4.4684
+|   |   |   |   mortgage_rate <= 6.71
+|   |   |   |   |   new_listings_yoy <= -13.1811: Flat (2.0)
+|   |   |   |   |   new_listings_yoy > -13.1811: Up (3.0)
+|   |   |   |   mortgage_rate > 6.71: Down (5.0/1.0)
+|   |   |   zhvi_growth_past_12m > 4.4684: Up (116.0/18.0)
+|   |   price_cut_share > 20.2406
+|   |   |   month = 1: Flat (2.0/1.0)
+|   |   |   month = 2: Flat (2.0)
+|   |   |   month = 3: Up (3.0)
+|   |   |   month = 4: Up (5.0/1.0)
+|   |   |   month = 5
+|   |   |   |   price_to_rent <= 18.1558: Up (9.0)
+|   |   |   |   price_to_rent > 18.1558: Flat (2.0)
+|   |   |   month = 6
+|   |   |   |   metro_size = Large: Up (2.0)
+|   |   |   |   metro_size = Mid: Flat (4.0/1.0)
+|   |   |   |   metro_size = Small
+|   |   |   |   |   new_listings_yoy <= -22.3938: Up (4.0)
+|   |   |   |   |   new_listings_yoy > -22.3938: Flat (4.0)
+|   |   |   month = 7
+|   |   |   |   price_to_rent <= 19.2543: Flat (23.0/6.0)
+|   |   |   |   price_to_rent > 19.2543: Down (3.0)
+|   |   |   month = 8
+|   |   |   |   metro_size = Large
+|   |   |   |   |   inventory_yoy <= 8.4894: Flat (4.0/1.0)
+|   |   |   |   |   inventory_yoy > 8.4894: Down (2.0)
+|   |   |   |   metro_size = Mid
+|   |   |   |   |   mortgage_rate <= 6.11: Flat (6.0/1.0)
+|   |   |   |   |   mortgage_rate > 6.11: Down (5.0/1.0)
+|   |   |   |   metro_size = Small
+|   |   |   |   |   price_to_rent <= 18.2432
+|   |   |   |   |   |   zhvi_growth_past_3m <= 2.1386: Flat (7.0)
+|   |   |   |   |   |   zhvi_growth_past_3m > 2.1386: Up (2.0)
+|   |   |   |   |   price_to_rent > 18.2432: Down (2.0)
+|   |   |   month = 9
+|   |   |   |   metro_size = Large
+|   |   |   |   |   mortgage_rate <= 6.54: Down (3.0)
+|   |   |   |   |   mortgage_rate > 6.54: Flat (2.0)
+|   |   |   |   metro_size = Mid
+|   |   |   |   |   months_of_supply <= 3.9118: Flat (4.0/1.0)
+|   |   |   |   |   months_of_supply > 3.9118: Down (5.0/1.0)
+|   |   |   |   metro_size = Small
+|   |   |   |   |   zhvi_growth_past_3m <= 1.5004
+|   |   |   |   |   |   price_to_rent <= 14.2889: Flat (6.0)
+|   |   |   |   |   |   price_to_rent > 14.2889: Down (3.0/1.0)
+|   |   |   |   |   zhvi_growth_past_3m > 1.5004: Up (2.0)
+|   |   |   month = 10
+|   |   |   |   zhvi_growth_past_12m <= 15.0152
+|   |   |   |   |   zhvi_growth_past_3m <= 0.3248: Flat (2.0)
+|   |   |   |   |   zhvi_growth_past_3m > 0.3248: Up (2.0)
+|   |   |   |   zhvi_growth_past_12m > 15.0152: Down (2.0)
+|   |   |   month = 11: Flat (3.0/1.0)
+|   |   |   month = 12: Flat (2.0)
+
+Number of Leaves  : 	61
+
+Size of the tree : 	97
+
+
+Time taken to build model: 0.08 seconds
+
+=== Evaluation on test set ===
+
+Time taken to test model on supplied test set: 0 seconds
+
+=== Summary ===
+
+Correctly Classified Instances         186               39.9142 %
+Incorrectly Classified Instances       280               60.0858 %
+Kappa statistic                          0.1042
+Mean absolute error                      0.4055
+Root mean squared error                  0.5732
+Relative absolute error                 88.504  %
+Root relative squared error            101.6937 %
+Total Number of Instances              466     
+
+=== Detailed Accuracy By Class ===
+
+                 TP Rate  FP Rate  Precision  Recall   F-Measure  MCC      ROC Area  PRC Area  Class
+                 0.496    0.342    0.367      0.496    0.422      0.143    0.634     0.379     Down
+                 0.316    0.296    0.437      0.316    0.367      0.021    0.508     0.430     Flat
+                 0.423    0.261    0.403      0.423    0.413      0.160    0.562     0.351     Up
+Weighted Avg.    0.399    0.299    0.407      0.399    0.396      0.097    0.560     0.392     
+
+=== Confusion Matrix ===
+
+  a  b  c   <-- classified as
+ 66 38 29 |  a = Down
+ 77 62 57 |  b = Flat
+ 37 42 58 |  c = Up
+

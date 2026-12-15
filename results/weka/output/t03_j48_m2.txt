@@ -1,0 +1,121 @@
+=== Run information ===
+
+Scheme:       weka.classifiers.trees.J48 -C 0.25 -M 2
+Relation:     texas_train_tune
+Instances:    784
+Attributes:   14
+              zhvi_growth_past_3m
+              zhvi_growth_past_12m
+              inventory_yoy
+              new_listings_yoy
+              price_cut_share
+              months_of_supply
+              rent_growth_yoy
+              price_to_rent
+              mortgage_rate
+              mortgage_spread
+              mortgage_rate_chg_12m
+              month
+              metro_size
+              growth_class
+Test mode:    user supplied test set:  size unknown (reading incrementally)
+
+=== Classifier model (full training set) ===
+
+J48 pruned tree
+------------------
+
+mortgage_rate_chg_12m <= 2.27
+|   zhvi_growth_past_3m <= -0.2626
+|   |   mortgage_spread <= 1.73
+|   |   |   inventory_yoy <= -5.3358
+|   |   |   |   months_of_supply <= 4.5116: Flat (2.0)
+|   |   |   |   months_of_supply > 4.5116: Up (9.0)
+|   |   |   inventory_yoy > -5.3358
+|   |   |   |   zhvi_growth_past_12m <= -3.711: Up (3.0)
+|   |   |   |   zhvi_growth_past_12m > -3.711
+|   |   |   |   |   mortgage_rate_chg_12m <= -0.27: Flat (7.0/1.0)
+|   |   |   |   |   mortgage_rate_chg_12m > -0.27: Down (7.0/1.0)
+|   |   mortgage_spread > 1.73: Flat (9.0)
+|   zhvi_growth_past_3m > -0.2626
+|   |   zhvi_growth_past_12m <= 4.6819
+|   |   |   inventory_yoy <= 12.0051
+|   |   |   |   metro_size = Large
+|   |   |   |   |   mortgage_spread <= 2.56: Up (50.0/1.0)
+|   |   |   |   |   mortgage_spread > 2.56: Flat (4.0)
+|   |   |   |   metro_size = Mid: Up (72.0/4.0)
+|   |   |   |   metro_size = Small
+|   |   |   |   |   zhvi_growth_past_12m <= -1.6625: Flat (4.0/1.0)
+|   |   |   |   |   zhvi_growth_past_12m > -1.6625: Up (33.0/5.0)
+|   |   |   inventory_yoy > 12.0051
+|   |   |   |   price_cut_share <= 16.4975: Up (2.0)
+|   |   |   |   price_cut_share > 16.4975: Flat (7.0)
+|   |   zhvi_growth_past_12m > 4.6819: Up (491.0/10.0)
+mortgage_rate_chg_12m > 2.27
+|   price_cut_share <= 22.0516
+|   |   zhvi_growth_past_12m <= 12.5263: Flat (7.0)
+|   |   zhvi_growth_past_12m > 12.5263: Up (34.0/5.0)
+|   price_cut_share > 22.0516
+|   |   price_cut_share <= 26.938
+|   |   |   month = 1: Flat (0.0)
+|   |   |   month = 2: Flat (0.0)
+|   |   |   month = 3: Flat (0.0)
+|   |   |   month = 4: Flat (0.0)
+|   |   |   month = 5: Flat (0.0)
+|   |   |   month = 6: Down (1.0)
+|   |   |   month = 7
+|   |   |   |   price_to_rent <= 18.3414: Flat (4.0)
+|   |   |   |   price_to_rent > 18.3414: Down (2.0)
+|   |   |   month = 8: Flat (7.0/1.0)
+|   |   |   month = 9
+|   |   |   |   new_listings_yoy <= -11.0515: Up (2.0)
+|   |   |   |   new_listings_yoy > -11.0515: Flat (6.0/1.0)
+|   |   |   month = 10: Flat (0.0)
+|   |   |   month = 11: Flat (0.0)
+|   |   |   month = 12: Flat (0.0)
+|   |   price_cut_share > 26.938
+|   |   |   inventory_yoy <= 1.3353
+|   |   |   |   metro_size = Large: Down (3.0/1.0)
+|   |   |   |   metro_size = Mid: Flat (1.0)
+|   |   |   |   metro_size = Small
+|   |   |   |   |   mortgage_rate_chg_12m <= 2.38: Down (2.0)
+|   |   |   |   |   mortgage_rate_chg_12m > 2.38: Flat (5.0/1.0)
+|   |   |   inventory_yoy > 1.3353: Down (10.0)
+
+Number of Leaves  : 	35
+
+Size of the tree : 	57
+
+
+Time taken to build model: 0.05 seconds
+
+=== Evaluation on test set ===
+
+Time taken to test model on supplied test set: 0 seconds
+
+=== Summary ===
+
+Correctly Classified Instances         118               40.5498 %
+Incorrectly Classified Instances       173               59.4502 %
+Kappa statistic                          0.0743
+Mean absolute error                      0.4021
+Root mean squared error                  0.6122
+Relative absolute error                 99.683  %
+Root relative squared error            108.5711 %
+Total Number of Instances              291     
+
+=== Detailed Accuracy By Class ===
+
+                 TP Rate  FP Rate  Precision  Recall   F-Measure  MCC      ROC Area  PRC Area  Class
+                 0.040    0.009    0.600      0.040    0.075      0.103    0.427     0.268     Down
+                 0.660    0.634    0.342      0.660    0.451      0.025    0.507     0.332     Flat
+                 0.429    0.279    0.515      0.429    0.468      0.155    0.586     0.501     Up
+Weighted Avg.    0.405    0.328    0.479      0.405    0.361      0.099    0.519     0.385     
+
+=== Confusion Matrix ===
+
+  a  b  c   <-- classified as
+  3 56 16 |  a = Down
+  1 64 32 |  b = Flat
+  1 67 51 |  c = Up
+

@@ -1,0 +1,62 @@
+=== Run information ===
+
+Scheme:       weka.classifiers.rules.OneR -B 30
+Relation:     texas_train_full
+Instances:    1061
+Attributes:   14
+              zhvi_growth_past_3m
+              zhvi_growth_past_12m
+              inventory_yoy
+              new_listings_yoy
+              price_cut_share
+              months_of_supply
+              rent_growth_yoy
+              price_to_rent
+              mortgage_rate
+              mortgage_spread
+              mortgage_rate_chg_12m
+              month
+              metro_size
+              growth_class
+Test mode:    user supplied test set:  size unknown (reading incrementally)
+
+=== Classifier model (full training set) ===
+
+zhvi_growth_past_3m:
+	< -0.38115	-> Down
+	>= -0.38115	-> Up
+(817/1061 instances correct)
+
+
+Time taken to build model: 0.01 seconds
+
+=== Evaluation on test set ===
+
+Time taken to test model on supplied test set: 0 seconds
+
+=== Summary ===
+
+Correctly Classified Instances         184               39.485  %
+Incorrectly Classified Instances       282               60.515  %
+Kappa statistic                          0.1461
+Mean absolute error                      0.4034
+Root mean squared error                  0.6352
+Relative absolute error                 88.0472 %
+Root relative squared error            112.6778 %
+Total Number of Instances              466     
+
+=== Detailed Accuracy By Class ===
+
+                 TP Rate  FP Rate  Precision  Recall   F-Measure  MCC      ROC Area  PRC Area  Class
+                 0.489    0.243    0.445      0.489    0.466      0.239    0.623     0.364     Down
+                 0.000    0.000    ?          0.000    ?          ?        0.500     0.421     Flat
+                 0.869    0.611    0.372      0.869    0.521      0.253    0.629     0.362     Up
+Weighted Avg.    0.395    0.249    ?          0.395    ?          ?        0.573     0.387     
+
+=== Confusion Matrix ===
+
+   a   b   c   <-- classified as
+  65   0  68 |   a = Down
+  63   0 133 |   b = Flat
+  18   0 119 |   c = Up
+

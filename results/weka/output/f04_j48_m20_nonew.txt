@@ -1,0 +1,102 @@
+=== Run information ===
+
+Scheme:       weka.classifiers.meta.FilteredClassifier -F "weka.filters.unsupervised.attribute.Remove -R 10,11" -S 1 -W weka.classifiers.trees.J48 -- -C 0.25 -M 20
+Relation:     texas_train_full
+Instances:    1061
+Attributes:   14
+              zhvi_growth_past_3m
+              zhvi_growth_past_12m
+              inventory_yoy
+              new_listings_yoy
+              price_cut_share
+              months_of_supply
+              rent_growth_yoy
+              price_to_rent
+              mortgage_rate
+              mortgage_spread
+              mortgage_rate_chg_12m
+              month
+              metro_size
+              growth_class
+Test mode:    user supplied test set:  size unknown (reading incrementally)
+
+=== Classifier model (full training set) ===
+
+FilteredClassifier using weka.classifiers.trees.J48 -C 0.25 -M 20 on data filtered through weka.filters.unsupervised.attribute.Remove -R 10,11
+
+Filtered Header
+@relation 'texas_train_full-weka.filters.unsupervised.attribute.Remove-R10,11'
+
+@attribute zhvi_growth_past_3m numeric
+@attribute zhvi_growth_past_12m numeric
+@attribute inventory_yoy numeric
+@attribute new_listings_yoy numeric
+@attribute price_cut_share numeric
+@attribute months_of_supply numeric
+@attribute rent_growth_yoy numeric
+@attribute price_to_rent numeric
+@attribute mortgage_rate numeric
+@attribute month {1,2,3,4,5,6,7,8,9,10,11,12}
+@attribute metro_size {Large,Mid,Small}
+@attribute growth_class {Down,Flat,Up}
+
+@data
+
+
+Classifier Model
+J48 pruned tree
+------------------
+
+zhvi_growth_past_3m <= 0.0827
+|   mortgage_rate <= 6.54
+|   |   zhvi_growth_past_12m <= 6.1727
+|   |   |   months_of_supply <= 5.2968: Up (28.0/9.0)
+|   |   |   months_of_supply > 5.2968
+|   |   |   |   metro_size = Large: Down (6.0)
+|   |   |   |   metro_size = Mid: Up (34.0/21.0)
+|   |   |   |   metro_size = Small: Flat (37.0/22.0)
+|   |   zhvi_growth_past_12m > 6.1727: Down (27.0/12.0)
+|   mortgage_rate > 6.54: Down (47.0/9.0)
+zhvi_growth_past_3m > 0.0827
+|   mortgage_rate <= 4.98: Up (629.0/30.0)
+|   mortgage_rate > 4.98
+|   |   price_cut_share <= 20.2406: Up (126.0/25.0)
+|   |   price_cut_share > 20.2406: Flat (127.0/62.0)
+
+Number of Leaves  : 	9
+
+Size of the tree : 	16
+
+
+Time taken to build model: 0.03 seconds
+
+=== Evaluation on test set ===
+
+Time taken to test model on supplied test set: 0 seconds
+
+=== Summary ===
+
+Correctly Classified Instances         194               41.6309 %
+Incorrectly Classified Instances       272               58.3691 %
+Kappa statistic                          0.1132
+Mean absolute error                      0.4054
+Root mean squared error                  0.5058
+Relative absolute error                 88.4783 %
+Root relative squared error             89.7351 %
+Total Number of Instances              466     
+
+=== Detailed Accuracy By Class ===
+
+                 TP Rate  FP Rate  Precision  Recall   F-Measure  MCC      ROC Area  PRC Area  Class
+                 0.504    0.243    0.453      0.504    0.477      0.253    0.664     0.419     Down
+                 0.398    0.400    0.419      0.398    0.408      -0.002   0.501     0.415     Flat
+                 0.358    0.252    0.371      0.358    0.364      0.107    0.610     0.367     Up
+Weighted Avg.    0.416    0.312    0.415      0.416    0.415      0.103    0.580     0.402     
+
+=== Confusion Matrix ===
+
+  a  b  c   <-- classified as
+ 67 43 23 |  a = Down
+ 58 78 60 |  b = Flat
+ 23 65 49 |  c = Up
+

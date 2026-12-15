@@ -1,0 +1,73 @@
+=== Run information ===
+
+Scheme:       weka.classifiers.trees.J48 -C 0.25 -M 20
+Relation:     texas_train_tune
+Instances:    784
+Attributes:   14
+              zhvi_growth_past_3m
+              zhvi_growth_past_12m
+              inventory_yoy
+              new_listings_yoy
+              price_cut_share
+              months_of_supply
+              rent_growth_yoy
+              price_to_rent
+              mortgage_rate
+              mortgage_spread
+              mortgage_rate_chg_12m
+              month
+              metro_size
+              growth_class
+Test mode:    user supplied test set:  size unknown (reading incrementally)
+
+=== Classifier model (full training set) ===
+
+J48 pruned tree
+------------------
+
+mortgage_rate_chg_12m <= 2.27
+|   zhvi_growth_past_3m <= -0.2626: Flat (37.0/19.0)
+|   zhvi_growth_past_3m > -0.2626: Up (663.0/35.0)
+mortgage_rate_chg_12m > 2.27
+|   price_cut_share <= 22.0516: Up (41.0/12.0)
+|   price_cut_share > 22.0516
+|   |   price_cut_share <= 26.938: Flat (22.0/7.0)
+|   |   price_cut_share > 26.938: Down (21.0/6.0)
+
+Number of Leaves  : 	5
+
+Size of the tree : 	9
+
+
+Time taken to build model: 0.02 seconds
+
+=== Evaluation on test set ===
+
+Time taken to test model on supplied test set: 0 seconds
+
+=== Summary ===
+
+Correctly Classified Instances         121               41.5808 %
+Incorrectly Classified Instances       170               58.4192 %
+Kappa statistic                          0.0504
+Mean absolute error                      0.4012
+Root mean squared error                  0.5498
+Relative absolute error                 99.4783 %
+Root relative squared error             97.5082 %
+Total Number of Instances              291     
+
+=== Detailed Accuracy By Class ===
+
+                 TP Rate  FP Rate  Precision  Recall   F-Measure  MCC      ROC Area  PRC Area  Class
+                 0.040    0.009    0.600      0.040    0.075      0.103    0.649     0.390     Down
+                 0.247    0.304    0.289      0.247    0.267      -0.059   0.424     0.330     Flat
+                 0.790    0.634    0.463      0.790    0.584      0.167    0.528     0.420     Up
+Weighted Avg.    0.416    0.363    0.440      0.416    0.347      0.075    0.525     0.382     
+
+=== Confusion Matrix ===
+
+  a  b  c   <-- classified as
+  3 35 37 |  a = Down
+  1 24 72 |  b = Flat
+  1 24 94 |  c = Up
+
