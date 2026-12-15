@@ -6,7 +6,14 @@ I built this for a graduate data mining course, using 2,073 metro-months from 36
 
 **Short answer:** only a little. The final model, a random forest, caught 41% of real declines on data it had never seen, and 47% of its "Down" calls were right. That is better than chance (random guessing would be right about 31% of the time), but the agreement is slight (Cohen's Kappa 0.144). It could help flag where a decline is somewhat more likely, but it is not something to act on alone.
 
-The modeling was done in WEKA, which the course required. Afterwards I redid all of it in Python (`notebooks/housing_direction_python.ipynb`) so anyone can run it, and to check whether my conclusions survive a second implementation. Mostly they do, and the places where they don't turned out to be the most useful part of the project.
+## Start here
+
+If you'd rather not read code, these are the easiest way in:
+
+- **[Project slides](docs/project_slides.pdf)** (23 slides): the whole story. My first model looked great in training and fell apart on newer data; the slides follow how I worked out why, what I changed, what the final model can and can't do, and a later check in Python.
+- **[Final report](docs/final_report.pdf)** (7 pages): the written version of the final round, with every table. It was written for the course, where the modeling had to be done in WEKA, so it shows the WEKA results.
+
+After the course I redid all of the modeling in Python (`notebooks/housing_direction_python.ipynb`) so anyone can run it, and to check whether my conclusions survive a second implementation. Mostly they do, and the places where they don't turned out to be the most useful part of the project.
 
 ![Share of Down, Flat and Up months by year](figures/class_mix_by_year.png)
 
@@ -131,6 +138,7 @@ To check the WEKA runs, open the `.arff` files in `data/processed/` in WEKA 3.8.
 ## Repo layout
 
 ```
+docs/                                      slides and report (PDF)
 notebooks/housing_direction_python.ipynb   full Python version, with outputs
 src/build_dataset.py                       merge sources, build features and labels, split by time
 src/make_figures.py                        rate chart and charts from the WEKA results
