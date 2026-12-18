@@ -1,0 +1,72 @@
+=== Run information ===
+
+Scheme:       weka.classifiers.rules.OneR -B 6
+Relation:     texas_train_2019_2023
+Instances:    998
+Attributes:   14
+              zhvi_growth_past_3m
+              zhvi_growth_past_12m
+              inventory_yoy
+              new_listings_yoy
+              price_cut_share
+              days_pending
+              sale_to_list
+              months_of_supply
+              rent_growth_yoy
+              price_to_rent
+              mortgage_rate
+              month
+              metro_size
+              growth_class
+Test mode:    user supplied test set:  size unknown (reading incrementally)
+
+=== Classifier model (full training set) ===
+
+zhvi_growth_past_3m:
+	< -1.32775	-> Down
+	< -1.0982500000000002	-> Flat
+	< -0.79675	-> Down
+	< -0.7342	-> Flat
+	< -0.41679999999999995	-> Down
+	< -0.29655	-> Up
+	< -0.19274999999999998	-> Down
+	< -0.1094	-> Up
+	< 0.0941	-> Flat
+	< 0.9984000000000001	-> Up
+	< 1.0571000000000002	-> Flat
+	>= 1.0571000000000002	-> Up
+(789/998 instances correct)
+
+
+Time taken to build model: 0.01 seconds
+
+=== Evaluation on test set ===
+
+Time taken to test model on supplied test set: 0.01 seconds
+
+=== Summary ===
+
+Correctly Classified Instances         153               40.0524 %
+Incorrectly Classified Instances       229               59.9476 %
+Kappa statistic                          0.1346
+Mean absolute error                      0.3997
+Root mean squared error                  0.6322
+Relative absolute error                 86.3946 %
+Root relative squared error            112.1349 %
+Total Number of Instances              382     
+
+=== Detailed Accuracy By Class ===
+
+                 TP Rate  FP Rate  Precision  Recall   F-Measure  MCC      ROC Area  PRC Area  Class
+                 0.438    0.237    0.434      0.438    0.436      0.200    0.600     0.355     Down
+                 0.173    0.136    0.483      0.173    0.255      0.050    0.518     0.434     Flat
+                 0.704    0.493    0.360      0.704    0.476      0.191    0.606     0.337     Up
+Weighted Avg.    0.401    0.267    0.434      0.401    0.370      0.134    0.567     0.383     
+
+=== Confusion Matrix ===
+
+  a  b  c   <-- classified as
+ 49 19 44 |  a = Down
+ 43 28 91 |  b = Flat
+ 21 11 76 |  c = Up
+

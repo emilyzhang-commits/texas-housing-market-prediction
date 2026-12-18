@@ -6,14 +6,17 @@ I built this for a graduate data mining course, using 2,073 metro-months from 36
 
 **Short answer:** only a little. The final model, a random forest, caught 41% of real declines on data it had never seen, and 47% of its "Down" calls were right. That is better than chance (random guessing would be right about 31% of the time), but the agreement is slight (Cohen's Kappa 0.144). It could help flag where a decline is somewhat more likely, but it is not something to act on alone.
 
+![Project poster](docs/project_poster.png)
+
 ## Start here
 
 If you'd rather not read code, these are the easiest way in:
 
+- **[Project poster](docs/project_poster.pdf)** (one page): the question, the data, what I changed and why, and the results.
 - **[Project slides](docs/project_slides.pdf)** (23 slides): the whole story. My first model looked great in training and fell apart on newer data; the slides follow how I worked out why, what I changed, what the final model can and can't do, and a later check in Python.
 - **[Final report](docs/final_report.pdf)** (7 pages): the written version of the final round, with every table. It was written for the course, where the modeling had to be done in WEKA, so it shows the WEKA results.
 
-After the course I redid all of the modeling in Python (`notebooks/housing_direction_python.ipynb`) so anyone can run it, and to check whether my conclusions survive a second implementation. Mostly they do, and the places where they don't turned out to be the most useful part of the project.
+If you want the whole process step by step, **[`notebooks/project_story.ipynb`](notebooks/project_story.ipynb)** walks through Part 1 (exploring the data), Part 2 (the first draft and why it failed), Part 3 (the final round) and what I checked after the course. The text keeps the WEKA numbers from the course, and the code cells redo each step in Python next to them, so anyone can run it and see whether my conclusions survive a second implementation. Mostly they do, and the places where they don't turned out to be the most useful part of the project.
 
 ![Share of Down, Flat and Up months by year](figures/class_mix_by_year.png)
 
@@ -93,7 +96,7 @@ A few things I learned along the way:
 
 ## What the Python version added
 
-The Python notebook uses exactly the same rows. OneR and logistic regression (without month) match WEKA to the third decimal on the tuning data, and the trees differ in the expected way (WEKA's J48 prunes, scikit-learn's tree doesn't). The overall conclusion is the same in both tools. Two things came out of it that I hadn't seen in WEKA:
+The Python code in the notebook uses exactly the same rows. OneR and logistic regression (without month) match WEKA to the third decimal on the tuning data, and the trees differ in the expected way (WEKA's J48 prunes, scikit-learn's tree doesn't). The overall conclusion is the same in both tools. Two things came out of it that I hadn't seen in WEKA:
 
 **The baseline I used as a gate was unstable.** The mortgage spread is a national number, so all 36 metros share one value each month. OneR sorts rows by value, and the order among tied rows is arbitrary. That order alone moves the spread rule's score on the training data between 802 and 822 correct rows. WEKA's ordering happened to make OneR pick past 3-month growth (test Kappa 0.146). Python's ordering makes it pick the spread (test Kappa 0). Since my selection rule depended on that number, it picks a different model in each tool.
 
@@ -126,26 +129,31 @@ The raw Zillow and FRED files are not included, since both sources revise them r
 
 ```bash
 pip install -r requirements.txt
-python src/build_dataset.py      # writes the splits to data/processed/
+python src/build_dataset.py          # final-round splits, written to data/processed/
+python src/build_dataset_round1.py   # first-draft (Part 2) data, written to data/processed/round1/
 python src/make_figures.py       # rate chart and WEKA result charts
-jupyter notebook notebooks/housing_direction_python.ipynb
+jupyter notebook notebooks/project_story.ipynb
 ```
 
 The processed files are already in the repo, so you can skip steps 1 to 3 and open the notebook directly. With newer downloads the numbers may shift a little, because Zillow revises past values. The files here were downloaded in October and December 2026.
 
-To check the WEKA runs, open the `.arff` files in `data/processed/` in WEKA 3.8. The exact settings for every run are in the first lines of each file in `results/weka/output/`.
+To check the WEKA runs, open the `.arff` files in `data/processed/` (or `data/processed/round1/` for the first draft) in WEKA 3.8. The exact settings for every run are in the first lines of each file in `results/weka/output/` and `results/weka/round1/`.
 
 ## Repo layout
 
 ```
-docs/                                      slides and report (PDF)
-notebooks/housing_direction_python.ipynb   full Python version, with outputs
-src/build_dataset.py                       merge sources, build features and labels, split by time
-src/make_figures.py                        rate chart and charts from the WEKA results
-data/processed/                            every split as .arff (WEKA) and _rows.csv (with metro and date)
-results/weka/output/                       raw WEKA output for every run (t = tuning, f = test, h = holdout)
-results/weka/*.csv                         the same results collected into tables
-figures/                                   charts used here
+docs/                              poster (PNG and PDF), slides and report (PDF)
+notebooks/project_story.ipynb      the whole project step by step, Part 1 to after the course, with outputs
+src/build_dataset.py               final round: merge sources, build features and labels, split by time
+src/build_dataset_round1.py        first draft (Part 2) data set and train/test files
+src/weka_tools.py                  helpers that copy WEKA's split and OneR, and read WEKA output files
+src/make_figures.py                rate chart and charts from the WEKA results
+data/processed/                    final-round splits as .arff (WEKA) and _rows.csv (with metro and date)
+data/processed/round1/             first-draft data set and splits
+results/weka/output/               raw WEKA output, final round (t = tuning, f = test, h = holdout)
+results/weka/round1/               raw WEKA output, first draft
+results/weka/*.csv                 the final-round results collected into tables
+figures/                           charts used here and in the notebook
 ```
 
 ## Data credits and references

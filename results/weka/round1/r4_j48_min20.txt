@@ -1,0 +1,85 @@
+=== Run information ===
+
+Scheme:       weka.classifiers.trees.J48 -C 0.25 -M 20
+Relation:     texas_train_2019_2023
+Instances:    998
+Attributes:   14
+              zhvi_growth_past_3m
+              zhvi_growth_past_12m
+              inventory_yoy
+              new_listings_yoy
+              price_cut_share
+              days_pending
+              sale_to_list
+              months_of_supply
+              rent_growth_yoy
+              price_to_rent
+              mortgage_rate
+              month
+              metro_size
+              growth_class
+Test mode:    10-fold cross-validation
+
+=== Classifier model (full training set) ===
+
+J48 pruned tree
+------------------
+
+mortgage_rate <= 4.98
+|   zhvi_growth_past_12m <= 6.7949
+|   |   inventory_yoy <= 9.0134: Up (234.0/16.0)
+|   |   inventory_yoy > 9.0134: Flat (21.0/9.0)
+|   zhvi_growth_past_12m > 6.7949: Up (333.0)
+mortgage_rate > 4.98
+|   price_cut_share <= 20.3428
+|   |   zhvi_growth_past_12m <= 4.4684: Flat (29.0/18.0)
+|   |   zhvi_growth_past_12m > 4.4684: Up (127.0/23.0)
+|   price_cut_share > 20.3428
+|   |   price_to_rent <= 19.4847
+|   |   |   months_of_supply <= 4.7451
+|   |   |   |   sale_to_list <= 0.9994
+|   |   |   |   |   months_of_supply <= 3.5032: Up (28.0/8.0)
+|   |   |   |   |   months_of_supply > 3.5032: Flat (69.0/32.0)
+|   |   |   |   sale_to_list > 0.9994: Flat (25.0/9.0)
+|   |   |   months_of_supply > 4.7451
+|   |   |   |   metro_size = Large: Down (16.0/4.0)
+|   |   |   |   metro_size = Mid: Down (50.0/15.0)
+|   |   |   |   metro_size = Small
+|   |   |   |   |   sale_to_list <= 0.9822: Down (21.0/10.0)
+|   |   |   |   |   sale_to_list > 0.9822: Flat (22.0/5.0)
+|   |   price_to_rent > 19.4847: Down (23.0)
+
+Number of Leaves  : 	13
+
+Size of the tree : 	24
+
+
+Time taken to build model: 0.01 seconds
+
+=== Stratified cross-validation ===
+=== Summary ===
+
+Correctly Classified Instances         800               80.1603 %
+Incorrectly Classified Instances       198               19.8397 %
+Kappa statistic                          0.5322
+Mean absolute error                      0.1681
+Root mean squared error                  0.3053
+Relative absolute error                 58.1392 %
+Root relative squared error             80.3632 %
+Total Number of Instances              998     
+
+=== Detailed Accuracy By Class ===
+
+                 TP Rate  FP Rate  Precision  Recall   F-Measure  MCC      ROC Area  PRC Area  Class
+                 0.612    0.046    0.634      0.612    0.623      0.574    0.922     0.646     Down
+                 0.417    0.095    0.448      0.417    0.432      0.331    0.788     0.384     Flat
+                 0.915    0.283    0.896      0.915    0.905      0.643    0.898     0.951     Up
+Weighted Avg.    0.802    0.226    0.796      0.802    0.798      0.586    0.884     0.827     
+
+=== Confusion Matrix ===
+
+   a   b   c   <-- classified as
+  71  31  14 |   a = Down
+  28  65  63 |   b = Flat
+  13  49 664 |   c = Up
+

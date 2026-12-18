@@ -1,0 +1,86 @@
+=== Model information ===
+
+Filename:     m2_j48_min20.model
+Scheme:       weka.classifiers.trees.J48 -C 0.25 -M 20
+Relation:     texas_train_2019_2023
+Attributes:   14
+              zhvi_growth_past_3m
+              zhvi_growth_past_12m
+              inventory_yoy
+              new_listings_yoy
+              price_cut_share
+              days_pending
+              sale_to_list
+              months_of_supply
+              rent_growth_yoy
+              price_to_rent
+              mortgage_rate
+              month
+              metro_size
+              growth_class
+
+=== Classifier model ===
+
+J48 pruned tree
+------------------
+
+mortgage_rate <= 4.98
+|   zhvi_growth_past_12m <= 6.7949
+|   |   inventory_yoy <= 9.0134: Up (234.0/16.0)
+|   |   inventory_yoy > 9.0134: Flat (21.0/9.0)
+|   zhvi_growth_past_12m > 6.7949: Up (333.0)
+mortgage_rate > 4.98
+|   price_cut_share <= 20.3428
+|   |   zhvi_growth_past_12m <= 4.4684: Flat (29.0/18.0)
+|   |   zhvi_growth_past_12m > 4.4684: Up (127.0/23.0)
+|   price_cut_share > 20.3428
+|   |   price_to_rent <= 19.4847
+|   |   |   months_of_supply <= 4.7451
+|   |   |   |   sale_to_list <= 0.9994
+|   |   |   |   |   months_of_supply <= 3.5032: Up (28.0/8.0)
+|   |   |   |   |   months_of_supply > 3.5032: Flat (69.0/32.0)
+|   |   |   |   sale_to_list > 0.9994: Flat (25.0/9.0)
+|   |   |   months_of_supply > 4.7451
+|   |   |   |   metro_size = Large: Down (16.0/4.0)
+|   |   |   |   metro_size = Mid: Down (50.0/15.0)
+|   |   |   |   metro_size = Small
+|   |   |   |   |   sale_to_list <= 0.9822: Down (21.0/10.0)
+|   |   |   |   |   sale_to_list > 0.9822: Flat (22.0/5.0)
+|   |   price_to_rent > 19.4847: Down (23.0)
+
+Number of Leaves  : 	13
+
+Size of the tree : 	24
+
+
+=== Re-evaluation on test set ===
+
+User supplied test set
+Relation:     texas_test_pool_2024_2026-weka.filters.unsupervised.instance.Randomize-S42-weka.filters.unsupervised.instance.RemovePercentage-P50.0
+Instances:     unknown (yet). Reading incrementally
+Attributes:   14
+
+=== Summary ===
+
+Correctly Classified Instances         173               45.288  %
+Incorrectly Classified Instances       209               54.712  %
+Kappa statistic                          0.1524
+Mean absolute error                      0.4011
+Root mean squared error                  0.4816
+Total Number of Instances              382     
+
+=== Detailed Accuracy By Class ===
+
+                 TP Rate  FP Rate  Precision  Recall   F-Measure  MCC      ROC Area  PRC Area  Class
+                 0.732    0.396    0.434      0.732    0.545      0.306    0.692     0.465     Down
+                 0.512    0.441    0.461      0.512    0.485      0.071    0.534     0.446     Flat
+                 0.074    0.018    0.615      0.074    0.132      0.139    0.683     0.404     Up
+Weighted Avg.    0.453    0.308    0.497      0.453    0.403      0.159    0.622     0.440     
+
+=== Confusion Matrix ===
+
+  a  b  c   <-- classified as
+ 82 30  0 |  a = Down
+ 74 83  5 |  b = Flat
+ 33 67  8 |  c = Up
+
