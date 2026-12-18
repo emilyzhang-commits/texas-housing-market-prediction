@@ -4,7 +4,7 @@ Given what a Texas metro's housing market looks like this month, can we tell whe
 
 I built this for a graduate data mining course, using 2,073 metro-months from 36 Texas metros (March 2019 to June 2026) assembled from Zillow Research and FRED data. The modeling for the course was done in WEKA. After the course I redid it in Python.
 
-**Short answer:** yes, for a group of metros, not for a single one. The final model, a random forest, scored almost the same on a holdout set it had never seen as on the test set, so the result holds up and is not luck. When it warns that values will fall, it is right 47% of the time, against 31% for random guessing, and it catches about 4 in 10 real declines. That makes it useful for spotting where declines are more likely across a diversified set of metros, not for calling one metro's next three months. The ceiling comes from the data more than the model: before 2022 there were almost no declines to learn from, and the market since then behaves differently from the years the model trained on.
+**Short answer:** the accuracy isn't high, but the result holds up. The final model scored almost the same on a holdout set it had never seen as on the test set, so it learned real patterns instead of memorizing the past. It works as a signal across many metros, not as a forecast for one. The main limit is the data: before 2022 there were very few declines to learn from.
 
 ![Share of Down, Flat and Up months by year](figures/class_mix_by_year.png)
 
@@ -14,10 +14,10 @@ This chart is the core difficulty. From 2019 through 2021 nearly every metro-mon
 
 Four things to read:
 
-- **[Project story](notebooks/project_story.ipynb)** (Jupyter notebook): the full project, in the order I did it. Part 1 (exploring the data), Part 2 (a first model that looked great in training and fell apart on newer data), Part 3 (what I changed and the final results) and what I checked after the course. The text keeps the WEKA numbers from the course, and the code cells redo each step in Python next to them.
-- **[Project slides](docs/project_slides.pdf)**: the whole project as one slide deck. My Part 1&2 slides (the question, the data and the first draft model), then the final round.
-- **[Part 1&2 report](docs/part1_and_2_report.pdf)**: the report I turned in for Part 2. It starts with the revised Part 1 project plan, then the first draft model and how I worked out why it failed.
-- **[Final report](docs/final_report.pdf)**: the report I submitted for the final round, with every table.
+- **[Project slides](docs/project_slides.pdf)**: the whole project as one slide deck, from the first draft to the final round.
+- **[Project story](notebooks/project_story.ipynb)** (Jupyter notebook): the full project step by step, Part 1 to Part 3, with the Python code next to each step.
+- **[Part 1&2 report](docs/part1_and_2_report.pdf)**: the project plan and the first draft model, and how I worked out why it failed.
+- **[Final report](docs/final_report.pdf)**: the final round, with every table.
 
 Everything else is project files: the code in `src/`, the exact rows every model was trained and tested on in `data/processed/`, and the raw WEKA output for every run in `results/weka/`.
 
