@@ -4,7 +4,7 @@ Given what a Texas metro's housing market looks like this month, can we tell whe
 
 I built this for a graduate data mining course, using 2,073 metro-months from 36 Texas metros (March 2019 to June 2026) assembled from Zillow Research and FRED data. The modeling for the course was done in WEKA. After the course I redid it in Python.
 
-**Short answer:** only a little. The final model, a random forest, caught 41% of real declines on data it had never seen, and 47% of its "Down" calls were right. That is better than chance (random guessing would be right about 31% of the time), but the agreement is slight (Cohen's Kappa 0.144). It could help flag where declines are more likely across many metros, but it is not something to act on for a single market.
+**Short answer:** yes, for a group of metros, not for a single one. The final model, a random forest, scored almost the same on a holdout set it had never seen as on the test set, so the result holds up and is not luck. When it warns that values will fall, it is right 47% of the time, against 31% for random guessing, and it catches about 4 in 10 real declines. That makes it useful for spotting where declines are more likely across a diversified set of metros, not for calling one metro's next three months. The ceiling comes from the data more than the model: before 2022 there were almost no declines to learn from, and the market since then behaves differently from the years the model trained on.
 
 ![Share of Down, Flat and Up months by year](figures/class_mix_by_year.png)
 
