@@ -21,37 +21,16 @@ Four things to read:
 
 Everything else is project files: the code in `src/`, the exact rows every model was trained and tested on in `data/processed/`, and the raw WEKA output for every run in `results/weka/`.
 
-## Reproduce it
+## Running the notebook
 
-The processed files are already in the repo, so the notebook runs as is:
+The data the models used is already in the repo, so the notebook runs as is:
 
 ```bash
 pip install -r requirements.txt
 jupyter notebook notebooks/project_story.ipynb
 ```
 
-To rebuild the data from scratch, download the source files into `data/raw/` (the raw files are not included, since Zillow and FRED revise them regularly):
-
-1. From [Zillow Research Housing Data](https://www.zillow.com/research/data/), with Metro & U.S. geography and the smoothed monthly versions:
-   - `Metro_zhvi_uc_sfrcondo_tier_0.33_0.67_sm_sa_month.csv`
-   - `Metro_invt_fs_uc_sfrcondo_sm_month.csv`
-   - `Metro_new_listings_uc_sfrcondo_sm_month.csv`
-   - `Metro_new_pending_uc_sfrcondo_sm_month.csv`
-   - `Metro_perc_listings_price_cut_uc_sfrcondo_sm_month.csv`
-   - `Metro_zori_uc_sfrcondomfr_sm_sa_month.csv`
-   - `Metro_med_doz_pending_uc_sfrcondo_sm_month.csv` and `Metro_median_sale_to_list_uc_sfrcondo_sm_month.csv` (only used in Part 2)
-2. From FRED, [MORTGAGE30US](https://fred.stlouisfed.org/series/MORTGAGE30US) and [GS10](https://fred.stlouisfed.org/series/GS10) as CSV, monthly (average for the mortgage rate).
-
-Then run:
-
-```bash
-python src/build_dataset_round1.py   # Part 2 data, written to data/processed/round1/
-python src/build_dataset.py          # Part 3 splits, written to data/processed/
-```
-
-With newer downloads the numbers may shift a little, because Zillow revises past values. The files here were downloaded in October and December 2026.
-
-To check the WEKA runs, open the `.arff` files in `data/processed/` (or `data/processed/round1/` for Part 2) in WEKA 3.8. The exact settings for every run are in the first lines of each file in `results/weka/output/` and `results/weka/round1/`.
+The raw Zillow and FRED downloads are not included. `src/build_dataset_round1.py` (Part 2) and `src/build_dataset.py` (Part 3) rebuild the data from them.
 
 ## Repo layout
 
