@@ -13,8 +13,9 @@ This chart is the core difficulty. From 2019 through 2021 nearly every metro-mon
 ## What's in here
 
 - **[`notebooks/project_story.ipynb`](notebooks/project_story.ipynb)** is the full project, in the order I did it: Part 1 (exploring the data), Part 2 (a first model that looked great in training and fell apart on newer data), Part 3 (what I changed and the final results) and what I checked after the course. The text keeps the WEKA numbers from the course, and the code cells redo each step in Python next to them.
-- **Part 2, the first draft:** the [report](docs/part2_report.pdf) and the [slides](docs/part2_slides.pdf) I turned in. They show the first model in detail and how I worked out why it failed.
-- **[`docs/final_report.pdf`](docs/final_report.pdf)** is the report I submitted for the course, with every table from the final round.
+- **[`docs/project_slides.pdf`](docs/project_slides.pdf)** is the whole project as one slide deck: my Part 2 draft slides, then the final round.
+- **[Part 1&2 report](docs/part1_and_2_report.pdf)** is the report I turned in for Part 2. It starts with the revised Part 1 project plan, then the first draft model and how I worked out why it failed.
+- **[`docs/final_report.pdf`](docs/final_report.pdf)** is the report I submitted for the final round, with every table.
 - `src/`, `data/processed/` and `results/weka/` hold the code, the exact rows every model was trained and tested on, and the raw WEKA output for every run.
 
 ## Reproduce it
@@ -53,7 +54,7 @@ To check the WEKA runs, open the `.arff` files in `data/processed/` (or `data/pr
 
 ```
 notebooks/project_story.ipynb   the whole project step by step, with outputs
-docs/                           Part 2 report and slides, final course report
+docs/                           project slides, Part 1&2 report, final report
 src/build_dataset_round1.py     Part 2 data set and train/test files
 src/build_dataset.py            Part 3: features, labels and time-based splits
 src/weka_tools.py               copies WEKA's split and OneR, reads WEKA output files
