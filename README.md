@@ -12,11 +12,14 @@ This chart is the core difficulty. From 2019 through 2021 nearly every metro-mon
 
 ## What's in here
 
-- **[`notebooks/project_story.ipynb`](notebooks/project_story.ipynb)** is the full project, in the order I did it: Part 1 (exploring the data), Part 2 (a first model that looked great in training and fell apart on newer data), Part 3 (what I changed and the final results) and what I checked after the course. The text keeps the WEKA numbers from the course, and the code cells redo each step in Python next to them.
-- **[`docs/project_slides.pdf`](docs/project_slides.pdf)** is the whole project as one slide deck: my Part 2 draft slides, then the final round.
-- **[Part 1&2 report](docs/part1_and_2_report.pdf)** is the report I turned in for Part 2. It starts with the revised Part 1 project plan, then the first draft model and how I worked out why it failed.
-- **[`docs/final_report.pdf`](docs/final_report.pdf)** is the report I submitted for the final round, with every table.
-- `src/`, `data/processed/` and `results/weka/` hold the code, the exact rows every model was trained and tested on, and the raw WEKA output for every run.
+Four things to read:
+
+- **[Project story](notebooks/project_story.ipynb)** (Jupyter notebook): the full project, in the order I did it. Part 1 (exploring the data), Part 2 (a first model that looked great in training and fell apart on newer data), Part 3 (what I changed and the final results) and what I checked after the course. The text keeps the WEKA numbers from the course, and the code cells redo each step in Python next to them.
+- **[Project slides](docs/project_slides.pdf)**: the whole project as one slide deck. My Part 1&2 slides (the question, the data and the first draft model), then the final round.
+- **[Part 1&2 report](docs/part1_and_2_report.pdf)**: the report I turned in for Part 2. It starts with the revised Part 1 project plan, then the first draft model and how I worked out why it failed.
+- **[Final report](docs/final_report.pdf)**: the report I submitted for the final round, with every table.
+
+Everything else is project files: the code in `src/`, the exact rows every model was trained and tested on in `data/processed/`, and the raw WEKA output for every run in `results/weka/`.
 
 ## Reproduce it
 
